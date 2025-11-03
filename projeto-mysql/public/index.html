@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8" />
+    <title>Cadastro de Produtos</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- ===== CSS INTERNO PARA NAV E MODAL ===== -->
+    <style>
+        /* NAV SUPERIOR */
+        .top-nav {
+            width: 100%;
+            padding: 15px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(0,0,0,0.2);
+        }
+
+        .logo {
+            font-size: 20px;
+            font-weight: 600;
+            color: #fff;
+        }
+
+        .btn-login-nav {
+            background: rgba(255,255,255,0.2);
+            padding: 8px 18px;
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.4);
+            cursor: pointer;
+            color: white;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .btn-login-nav:hover {
+            background: rgba(255,255,255,0.4);
+            transform: scale(1.05);
+        }
+
+        /* MODAL */
+        .modal-bg {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.55);
+            backdrop-filter: blur(3px);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .modal {
+            background: #fff;
+            gap: 15px;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+            width: 320px;
+            padding: 30px 25px;
+            color: #333;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .modal input {
+            width: 100%;
+            padding: 10px;
+            border-radius: 6px;
+            border: 1px solid #aaa;
+            margin-top: 10px;
+            font-size: 14px;
+        }
+
+        .close {
+            position: absolute;
+            top: 8px;
+            right: 12px;
+            cursor: pointer;
+            font-size: 22px;
+            font-weight: bold;
+            color: #444;
+        }
+
+        .link {
+            color: #2575fc;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .link:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+
+    <!-- ===== NAV COM LOGIN ===== -->
+    <nav class="top-nav">
+        <h2 class="logo">🛍️ Sistema</h2>
+        <button id="btnLoginNav" class="btn-login-nav">Login</button>
+    </nav>
+
+    <!-- ===== MODAL DE LOGIN ===== -->
+    <div id="modalLogin" class="modal-bg">
+        <div class="modal">
+            <h2>Entrar</h2>
+            <input type="text" placeholder="Usuário ou Email">
+            <input type="password" placeholder="Senha">
+            <button class="btn-cadastrar" style="width: 100%;">Entrar</button>
+            <p style="margin-top: 15px; font-size: 14px; text-align: center;">
+                Não tem conta? <span class="link" id="btnIrCadastro">Fazer Cadastro</span>
+            </p>
+            <span class="close" id="closeLogin">×</span>
+        </div>
+    </div>
+
+    <!-- ===== MODAL DE CADASTRO ===== -->
+    <div id="modalCadastro" class="modal-bg">
+        <div class="modal">
+            <h2>Cadastro</h2>
+            <input type="text" placeholder="Nome completo">
+            <input type="email" placeholder="Email">
+            <input type="password" placeholder="Senha">
+            <button class="btn-cadastrar" style="width: 100%;">Cadastrar</button>
+            <p style="margin-top: 15px; font-size: 14px; text-align: center;">
+                Já possui conta? <span class="link" id="btnVoltarLogin">Entrar</span>
+            </p>
+            <span class="close" id="closeCadastro">×</span>
+        </div>
+    </div>
+
+    <!-- ===== CONTEÚDO EXISTENTE ===== -->
+    <h1>🛒 Cadastro de Produtos</h1>
+
+    <form id="formCadastro">
+        <div>
+            <label>Nome do Produto</label>
+            <input type="text" id="nome" required placeholder="Ex: Teclado Mecânico" />
+        </div>
+
+        <div>
+            <label>Valor</label>
+            <input type="number" id="valor" step="0.01" required placeholder="Ex: 250.00" />
+        </div>
+
+        <div>
+            <label>Quantidade em Estoque</label>
+            <input type="number" id="estoque" required placeholder="Ex: 15" />
+        </div>
+
+        <div>
+            <label>URL da Imagem (opcional)</label>
+            <input type="url" id="imagem" placeholder="https://..." />
+        </div>
+
+        <div class="botao-central">
+            <button type="submit" class="btn-cadastrar">
+                <i data-lucide="upload-cloud"></i> Cadastrar
+            </button>
+        </div>
+    </form>
+
+    <div class="botoes-acoes">
+        <button id="btnListar"><i data-lucide="list"></i> Listar Produtos</button>
+        <a href="catalogo.html" class="btn-link"><i data-lucide="eye"></i> Ver Catálogo</a>
+    </div>
+
+    <div id="lista" class="lista-produtos"></div>
+
+    <!-- ===== SCRIPTS ===== -->
+    <script src="script.js"></script>
+    <script>
+        // JS para abrir/fechar modais
+        const modalLogin = document.getElementById("modalLogin");
+        const modalCadastro = document.getElementById("modalCadastro");
+
+        document.getElementById("btnLoginNav").onclick = () => modalLogin.style.display = "flex";
+        document.getElementById("closeLogin").onclick = () => modalLogin.style.display = "none";
+        document.getElementById("closeCadastro").onclick = () => modalCadastro.style.display = "none";
+
+        document.getElementById("btnIrCadastro").onclick = () => {
+            modalLogin.style.display = "none";
+            modalCadastro.style.display = "flex";
+        };
+
+        document.getElementById("btnVoltarLogin").onclick = () => {
+            modalCadastro.style.display = "none";
+            modalLogin.style.display = "flex";
+        };
+    </script>
+    <script> lucide.createIcons(); </script>
+</body>
+</html>

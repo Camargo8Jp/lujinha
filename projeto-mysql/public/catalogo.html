@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<!-- Declaração do HTML5 -->
+<html lang="pt-br">
+<!-- lang="pt-br" indica que o conteúdo está em português do Brasil (bom para SEO e leitores de tela) -->
+
+<head>
+    <meta charset="UTF-8" />
+    <!-- Define codificação UTF-8 para evitar problemas com acentos -->
+
+    <title>Catálogo de Produtos</title>
+    <!-- Título da aba do navegador -->
+
+    <link rel="stylesheet" href="style.css" />
+    <!-- Link para arquivo CSS externo -->
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Biblioteca Lucide para ícones (substitui <i data-lucide="..."> por SVG) -->
+</head>
+
+<body>
+    <h1>🛍️ Catálogo de Produtos</h1>
+    <!-- Título principal da página com emoji -->
+
+    <a href="index.html" class="btn-link voltar">
+        <i data-lucide="arrow-left"></i> Voltar ao Painel
+    </a>
+    <!-- Botão/link para voltar à página principal do painel -->
+    <!-- Sugestão de acessibilidade: adicionar aria-label="Voltar ao painel" -->
+
+    <div class="busca-container">
+        <input type="text" id="campoBusca" placeholder="🔎 Buscar produto..." />
+        <!-- Campo de busca -->
+        <button id="btnBuscar"><i data-lucide="search"></i></button>
+        <!-- Botão de busca -->
+    </div>
+
+    <div id="catalogo" class="lista-produtos"></div>
+    <!-- Container onde os produtos serão renderizados dinamicamente -->
+
+    <script>
+        // Inicializa os ícones Lucide
+        lucide.createIcons();
+
+        // Variável global para armazenar os produtos carregados
+        let produtos = [];
+
+        // ----------------------
+        // 🔹 Carregar catálogo
+        // ----------------------
+        async function carregarCatalogo() {
+            const resposta = await fetch("/listar");
+            // Busca a lista de produtos do backend
+            produtos = await resposta.json();
+            // Salva localmente e renderiza
+            renderizarCatalogo(produtos);
+        }
+
+        // ----------------------
+        // 📋 Renderizar catálogo
+        // ----------------------
+        function renderizarCatalogo(lista) {
+            const div = document.getElementById("catalogo");
+            div.innerHTML = ""; // Limpa o catálogo antes de renderizar
+
+            if (lista.length === 0) {
+                div.innerHTML = "<p>Nenhum produto encontrado.</p>";
+                return;
+            }
+
+            lista.forEach(p => {
+                const card = document.createElement("div");
+                card.className = "card";
+
+                // Se não houver imagem, usa uma imagem aleatória do Unsplash
+                const img = p.imagem || `https://source.unsplash.com/280x180/?product&sig=${p.id}`;
+
+                // Conteúdo do card
+                card.innerHTML = `
+                    <img src="${img}" alt="${p.nome}" class="produto-img" />
+                    <h3>${p.nome}</h3>
+                    <p><strong>Preço:</strong> R$ ${parseFloat(p.valor).toFixed(2)}</p>
+                    <p><strong>Estoque:</strong> ${p.estoque}</p>
+                `;
+
+                div.appendChild(card);
+            });
+        }
+
+        // ----------------------
+        // 🔍 Busca por nome
+        // ----------------------
+        document.getElementById("btnBuscar").addEventListener("click", () => {
+            const termo = document.getElementById("campoBusca").value.toLowerCase();
+            // Filtra os produtos que contêm o termo no nome (case-insensitive)
+            const filtrados = produtos.filter(p => p.nome.toLowerCase().includes(termo));
+            renderizarCatalogo(filtrados);
+        });
+
+        // Atualiza a lista se o campo de busca for limpo
+        document.getElementById("campoBusca").addEventListener("input", e => {
+            if (e.target.value === "") renderizarCatalogo(produtos);
+        });
+
+        // Carrega o catálogo ao abrir a página
+        carregarCatalogo();
+    </script>
+</body>
+</html>

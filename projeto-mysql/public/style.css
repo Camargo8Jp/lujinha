@@ -1,0 +1,190 @@
+/* ===========================
+   🌈 ESTILO GERAL
+=========================== */
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #6a11cb, #2575fc);
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    color: #fff;
+}
+
+h1 {
+    margin-top: 30px;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+}
+
+form {
+    background: #fff;
+    color: #333;
+    padding: 30px 40px;
+    border-radius: 12px;
+    box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+    border: 2px solid #6a11cb;
+    width: 340px;
+    text-align: left;
+    margin-top: 25px;
+}
+
+label {
+    font-weight: bold;
+    display: block;
+    margin-top: 10px;
+}
+
+input {
+    width: 100%;
+    padding: 10px;
+    margin-top: 6px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+/* ===========================
+   🎛️ BOTÕES
+=========================== */
+button, .btn-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    background: linear-gradient(90deg, #6a11cb, #2575fc);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 10px 14px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 15px;
+    text-decoration: none;
+    transition: transform 0.2s, opacity 0.3s;
+}
+
+button:hover, .btn-link:hover {
+    transform: scale(1.05);
+    opacity: 0.9;
+}
+
+/* ===========================
+   🧭 BOTÃO CENTRAL ESTILO iOS
+=========================== */
+.botao-central {
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.btn-cadastrar {
+    background: rgb(255, 255, 255);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: #000000;
+    font-size: 17px;
+    font-weight: 600;
+    padding: 14px 26px;
+    border-radius: 40px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+.btn-cadastrar:hover {
+    transform: scale(1.05);
+    background: rgba(255, 255, 255, 0.3);
+}
+
+/* ===========================
+   🧱 CARDS
+=========================== */
+#lista, #catalogo {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+    max-width: 1000px;
+    margin-top: 30px;
+    padding: 10px;
+}
+
+.card {
+    background-color: #fff;
+    color: #333;
+    border-radius: 8px;
+    padding: 18px;
+    width: 260px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+    text-align: center;
+    transition: transform 0.2s;
+}
+
+.card:hover {
+    transform: scale(1.03);
+}
+
+.produto-img {
+    width: 100%;
+    height: 180px;
+    border-radius: 6px;
+    object-fit: cover;
+}
+
+.botoes-card {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 10px;
+}
+
+.botoes-acoes {
+    margin-top: 20px;
+    display: flex;
+    gap: 15px;
+}
+
+/* ===========================
+   🔍 BARRA DE BUSCA
+=========================== */
+.busca-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 20px;
+    gap: 10px;
+}
+
+#campoBusca {
+    padding: 10px 14px;
+    border-radius: 20px;
+    border: none;
+    outline: none;
+    width: 260px;
+    font-size: 15px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+}
+
+#btnBuscar {
+    background: #ffffff;
+    color: #2575fc;
+    border-radius: 50%;
+    padding: 10px;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.2s, background 0.2s;
+}
+
+#btnBuscar:hover {
+    transform: scale(1.1);
+    background: #f0f0f0;
+}
+
+/* Responsivo */
+@media (max-width: 600px) {
+    form { width: 90%; }
+    .botoes-acoes { flex-direction: column; width: 90%; }
+}
